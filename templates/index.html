@@ -1,30 +1,30 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Phishing Detection System</title>
+    <title>Phishing Detector</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
 </head>
 <body>
 
 <div class="container">
-    <div class="card">
-        <h2>Phishing Detection System</h2>
+    <h1>🔐 Phishing Detection System</h1>
 
-        <form method="POST" onsubmit="return validateForm()">
-            <textarea name="message" id="message" placeholder="Enter message here..." required></textarea>
-            <button type="submit" onclick="showSpinner()">Analyze</button>
-        </form>
+    <form method="POST" action="/check">
+        <input type="text" name="url" placeholder="Enter URL here..." required>
+        <button type="submit">Check</button>
+    </form>
 
-        <div id="spinner" class="spinner hidden"></div>
-
-        {% if prediction %}
-        <div class="result">
-            <h3>Result: {{ prediction }}</h3>
-            <p>Confidence: {{ probability }}%</p>
-        </div>
-        {% endif %}
+    <div class="stats">
+        <p>✅ Safe: {{safe_count}}</p>
+        <p>⚠️ Phishing: {{phishing_count}}</p>
     </div>
+
+    <h2>History</h2>
+    <ul>
+        {% for url,label in urls %}
+            <li>{{url}} → <b>{{label}}</b></li>
+        {% endfor %}
+    </ul>
 </div>
 
 </body>
