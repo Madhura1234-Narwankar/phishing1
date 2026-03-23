@@ -2,30 +2,77 @@
 <html>
 <head>
     <title>Phishing Detector</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #f6d365, #fda085);
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff4b5c;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border: none;
+            background: #ff4b5c;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .safe {
+            color: green;
+        }
+
+        .phishing {
+            color: red;
+        }
+    </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>🔐 Phishing Detection System</h1>
+    <div class="card">
+        <h1>🔎 Phishing Detector</h1>
 
-    <form method="POST" action="/check">
-        <input type="text" name="url" placeholder="Enter URL here..." required>
-        <button type="submit">Check</button>
-    </form>
+        <form method="POST" action="/check">
+            <input type="text" name="url" placeholder="Enter URL..." required>
+            <br>
+            <button type="submit">Check</button>
+        </form>
 
-    <div class="stats">
-        <p>✅ Safe: {{safe_count}}</p>
-        <p>⚠️ Phishing: {{phishing_count}}</p>
+        {% if result %}
+            <div class="result">
+                Result: 
+                <span class="{{result}}">
+                    {{result}}
+                </span>
+            </div>
+        {% endif %}
     </div>
-
-    <h2>History</h2>
-    <ul>
-        {% for url,label in urls %}
-            <li>{{url}} → <b>{{label}}</b></li>
-        {% endfor %}
-    </ul>
-</div>
 
 </body>
 </html>
