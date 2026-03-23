@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<table border="1">
+<tr>
+    <th>Text</th>
+    <th>Result</th>
+    <th>Probability</th>
+    <th>Time</th>
+</tr>
+
+{% for item in history %}
+<tr>
+    <td>{{ item.text }}</td>
+    <td>{{ item.result }}</td>
+    <td>{{ item.prob }}%</td>
+    <td>{{ item.time }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

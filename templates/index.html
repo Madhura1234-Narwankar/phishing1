@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Phishing Detection System</h2>
+
+        <form method="POST" onsubmit="return validateForm()">
+            <textarea name="message" id="message" placeholder="Enter message here..." required></textarea>
+            <button type="submit" onclick="showSpinner()">Analyze</button>
+        </form>
+
+        <div id="spinner" class="spinner hidden"></div>
+
+        {% if prediction %}
+        <div class="result">
+            <h3>Result: {{ prediction }}</h3>
+            <p>Confidence: {{ probability }}%</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
